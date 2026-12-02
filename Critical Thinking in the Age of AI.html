@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Critical Thinking in the Age of AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for educators: calm, practical, warm
+   IDEA a facilitator's field guide; the critical thinking arc as a route with question posing as its hub
+   PICTURE the arc drawn large in the first screen, five stations, question posing the big central one
+   COLOUR white ground, near-black ink, ultramarine accent; violet, coral and teal for the three goals
+   TYPE Spectral for headings, Inter for text
+   LAYOUT title over the full-width arc; sections below, each using the full width; stacks under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5b5866,#a8a6b8);--line:light-dark(#e3e2ea,#2a2b3d);--soft:light-dark(#f4f4f9,#161728);--card:light-dark(#ffffff,#13142200);--acc:light-dark(#1d2bd8,#8d97ff);--accbg:light-dark(#eceefe,#1b1f4a);
+--pB:light-dark(#efedfe,#2a2550);--pI:light-dark(#3c3489,#cecbf6);--aB:light-dark(#fbece7,#4a2014);--aI:light-dark(#712b13,#f5c4b3);--xB:light-dark(#e1f5ee,#0c3a2e);--xI:light-dark(#085041,#9fe1cb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:22px;margin:28px 0 10px}
+p{margin:0 0 12px;max-width:900px}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:900px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;padding:0 max(5vw,16px)}
+.nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mute);font-size:15px;font-weight:500;padding:14px 16px 11px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a .k{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--mute);flex:none}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--soft)}
+.nav a.on{color:var(--acc);border-bottom-color:var(--acc)}
+.nav a.on .k{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.nav a.ex{border-left:1px solid var(--line)}
+.node{cursor:pointer}.node:focus-visible{outline:none}.node:focus-visible circle,.node:focus-visible rect{stroke:var(--acc);stroke-width:3}
+@media(max-width:900px){.nav .wrap{display:flex;overflow-x:auto}.nav a{flex:none}}
+.alt{background:var(--soft)}
+.fig{position:relative;height:230px;margin-top:22px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h4{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.card p{font-size:15px;margin:0}
+.ico{width:36px;height:36px;border-radius:10px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:600;font-family:Spectral,serif;font-size:18px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.tP{background:var(--pB);color:var(--pI)}.tA{background:var(--aB);color:var(--aI)}.tX{background:var(--xB);color:var(--xI)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+details{border-top:1px solid var(--line);margin-top:auto;padding-top:8px}
+summary{cursor:pointer;color:var(--acc);font-size:14px;font-weight:500;list-style:none;padding:6px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +"}details[open] summary::after{content:" −"}
+.more{font-size:15px;color:var(--ink)}
+.more h5{font-size:14px;margin:14px 0 4px;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.more ul{margin:4px 0 0;padding-left:20px}.more li{margin-bottom:4px}
+.lo{font-size:14px;font-weight:600;margin-top:12px}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:14px}
+.shift .arrow{align-self:center;font-size:26px;color:var(--acc)}
+.pill{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px;margin:3px 4px 3px 0}
+.alt .pill{background:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0}
+.frow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.frow:last-of-type{margin-bottom:18px}
+.flab{font-size:13px;color:var(--mute);width:110px;flex:none}
+.empty{color:var(--mute);padding:20px 0}
+.chips button{font:inherit;font-size:14px;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lib{display:flex;gap:14px;align-items:stretch}
+.lcol{flex:1 1 0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lcol>:last-child{flex-grow:1}
+.libnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.libnav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.libnav button:disabled{opacity:.35;cursor:default}
+.libnav .pg{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:6px}
+.item .m{font-size:13px;color:var(--mute);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .t{font-weight:600;line-height:1.35}
+.item .d{font-size:14px;color:var(--mute)}
+.pair{display:flex;flex-direction:column;border:1.5px dashed var(--acc);border-radius:16px;padding:6px;background:var(--accbg)}
+.pair .item{border-color:transparent}
+.dl{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--acc)}
+.dl::before{content:"↓";font-weight:600}
+.intro{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px 24px;margin:20px 0 0;max-width:900px}
+.intro dt{font-size:14px;font-weight:600;color:var(--acc);padding-top:2px}
+.intro dd{margin:0;font-size:17px;color:var(--mute);line-height:1.55}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr);gap:2px}.intro dd{margin-bottom:12px}}
+.before{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0 4px;font-size:15px}
+.before ul{margin:6px 0 0;padding-left:20px}
+.step{display:flex;flex-direction:column}
+.step details{margin-top:12px}
+.sub{margin:6px 0 0;padding-left:18px;font-size:14px}
+.sub li{margin-bottom:5px}
+.rub{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:4px 18px}
+.rub summary{font-size:16px;padding:12px 0}
+.rubin{padding-bottom:14px}
+.rubin h4{margin:14px 0 4px;font-size:16px}
+.rd{font-size:14px;color:var(--mute);max-width:none}
+.rubin table{margin-top:6px;font-size:14px;table-layout:fixed}.rubin th{color:var(--ink);font-weight:600}
+.notebox{background:var(--accbg);border-radius:10px;padding:12px 16px;font-size:15px;max-width:none}
+.pair.flash{outline:3px solid var(--acc);outline-offset:3px}
+.link{display:grid;place-items:center;color:var(--acc);font-size:18px;font-weight:600;line-height:1;padding:2px 0}
+.len{white-space:nowrap}
+.mode{font-size:12px;font-weight:600;text-transform:none;padding:1px 8px;border-radius:6px;background:var(--soft);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.step{padding:16px 18px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step .n{font-family:Spectral,serif;font-size:30px;color:var(--acc);line-height:1}
+.step .tm{font-size:13px;color:var(--mute);white-space:nowrap}
+.step h4{margin:6px 0;font-size:16px}
+.step p{font-size:14px;margin:0}
+.quad{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:12px}
+.quad div{padding:12px 14px;border-radius:10px;font-size:14px}
+.qh{font-weight:600;font-size:13px;color:var(--mute);align-self:end;padding-bottom:4px!important}
+.qs{font-weight:600;font-size:13px;color:var(--mute);align-self:center}
+.q1{background:var(--soft)}.q2{background:var(--accbg)}.q3{background:var(--accbg)}.q4{background:var(--acc);color:var(--bg)}
+.q4 em{color:var(--bg)}
+.spec{position:relative;margin-top:18px}
+.spec .bar{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--accbg));margin-bottom:6px}
+.spec .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:14px}
+.traps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:10px}
+.trap{border-left:3px solid var(--aI);padding:4px 0 4px 12px;font-size:14px;border-radius:0}
+.trap b{display:block;font-size:15px}
+.car{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:16px}
+.col{display:flex;flex-direction:column;gap:10px}
+.colh{display:flex;justify-content:space-between;align-items:center}
+.colh h3{margin:0;font-size:22px}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.ctl button:hover{background:var(--soft)}
+.dots{display:flex;gap:6px;justify-content:center}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.dot.on{background:var(--ink)}
+.slot{min-height:0}
+.slot .card{animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.slot .card{animation:none}html{scroll-behavior:auto}}
+.arc{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg);font-size:15px}
+.arc .s{color:var(--mute)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:14px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+td .t{font-weight:600}
+td .d{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:960px){.fig{height:330px}}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}.traps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.car,.shift{grid-template-columns:minmax(0,1fr)}.shift .arrow{transform:rotate(90deg);justify-self:center}.steps{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}.quad{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.quad .qs,.quad .qx{display:none}.traps{grid-template-columns:minmax(0,1fr)}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:4px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-bottom:20px">
+<div class="wrap">
+<h1>Critical Thinking in the Age of AI</h1>
+<dl class="intro">
+<dt>What is this?</dt><dd>A low-resource pedagogical model for building critical thinking through authentic inquiry.</dd>
+<dt>How is it organised?</dt><dd>Each inquiry arc has five activities: provocation, question posing, research, discussion and synthesis. Question posing is the heart of the arc, and everything else connects to it.</dd>
+<dt>How can you use it?</dt><dd>Keep the arc, but vary the topic and modes to reach different outcomes, such as communication, argumentation and problem-solving, alongside the primary outcome of authentic inquiry.</dd>
+</dl>
+<div class="fig" id="arcfig" role="img" aria-label="The inquiry arc: Provocation, Question Posing, Research, Discussion, Synthesis. Select a stage to jump to it."><svg id="arcsvg"></svg></div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="wrap">
+<a href="#provocation"><span class="k">1</span>Provocation</a><a href="#question-posing"><span class="k">2</span>Question Posing</a><a href="#research"><span class="k">3</span>Research</a><a href="#discussion"><span class="k">4</span>Discussion and Synthesis</a><a href="#example-arcs" class="ex">Example arcs</a>
+</div></nav>
+
+<section class="band" id="provocation"><div class="wrap">
+<h2>Provocation</h2>
+<p class="lead">The content that sparks authentic inquiry. It is meant to serve as the starting point, based on which students pose questions to explore further.</p>
+
+<h3>Choosing a topic</h3>
+<p>Look for a content area that does at least one of these:</p>
+<ul style="margin:0 0 12px;padding-left:20px;max-width:900px">
+<li>offers a <b>new way of seeing something familiar</b></li>
+<li>introduces something <b>novel</b> that is still engaging or relevant</li>
+<li><b>sparks curiosity</b>, or <b>surfaces disagreement</b> and lends itself to debate</li>
+</ul>
+<p>Topics that touch their own lives, communities around them or their future careers can inspire the students to ask more involved, genuine questions.</p>
+
+<h3>Choosing a mode</h3>
+<div class="grid g3" id="modes"></div>
+
+<h3>Content library</h3>
+<p>Curated over two iterations of the <i>Critical Thinking in the Age of AI</i> course at Atria University. You can filter by content area or content format. Items joined together by a dashed outline were used together on the same day.</p>
+<div class="frow"><span class="flab">Content area</span><div class="chips" id="chips" role="group" aria-label="Filter by content area"></div></div>
+<div class="frow" style="margin-bottom:20px"><span class="flab">Content format</span><div class="chips" id="fchips" role="group" aria-label="Filter by content format"></div></div>
+<div class="lib" id="lib" aria-live="polite"></div>
+<div class="libnav"><button id="lPrev" aria-label="Previous set">←</button><div class="pg" id="lPg"></div><button id="lNext" aria-label="Next set">→</button></div>
+</div></section>
+
+<section class="band alt" id="question-posing"><div class="wrap">
+<h2>Question Posing</h2>
+<p class="lead">The heart of the inquiry arc. After the provocation, students write their own questions to later research and discuss. The Question Posing activity includes time for individual thinking, as well as sharing and filtering questions within a small group.</p>
+<h3>The process, about 30 minutes</h3>
+<p>Students write open-ended questions, first alone and then in groups. The aim is to ask questions that spark good discussion. Questions don't have to stay on the talk's topic. Tangents are welcome.</p>
+<div class="before"><b>Before the session</b><ul>
+<li>Choose the day's framework.</li>
+<li>Prepare 1–2 example questions on a different topic from the talk.</li>
+<li>Make sure students know how to submit their questions at the end of the activity.</li>
+</ul></div>
+<div class="steps" id="steps"></div>
+<h3>Frameworks that scaffold inquiry</h3>
+<div class="grid g3" id="frames"></div>
+<h3>The question quadrant</h3>
+<p>Ask students to write at least one question in each quadrant. Closed questions often show what students are stuck on or need to look up; open intellectual questions drive the best discussions. The examples on this page use Akram Awad's TED talk, <i>Will AI make humans useless?</i></p>
+<div class="quad">
+<div class="qx"></div><div class="qh">Closed: one bounded answer</div><div class="qh">Open: several defensible answers</div>
+<div class="qs">Textual<br><span style="font-weight:400">answered from the source</span></div>
+<div class="q1"><b>Closed textual</b><br>What exactly did the speaker say? Where am I stuck on what was meant?<br><em>What does the speaker say humans can still do better than AI?</em></div>
+<div class="q2"><b>Open textual</b><br>Why might the speaker have put it this way?<br><em>Is the speaker more hopeful or more worried about AI, based on the talk?</em></div>
+<div class="qs">Intellectual<br><span style="font-weight:400">goes beyond the source</span></div>
+<div class="q3"><b>Closed intellectual</b><br>What can I find out about this beyond the source?<br><em>How many jobs in India have been automated in the last five years?</em></div>
+<div class="q4"><b>Open intellectual</b><br>Should…? Is it ever right…? What is it for?<br><em>What makes a human being useful?</em></div>
+</div>
+<details class="rub">
+<summary>Question quality rubric</summary>
+<p style="margin-top:8px">These are the criteria we used to evaluate the quality of submitted questions, mainly to track whether the questions were improving over the course. Students were not graded on them.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th style="width:28%">Dimension</th><th>L3 – High</th><th>L2 – Medium</th><th>L1 – Low</th></tr></thead>
+<tbody>
+<tr><td data-l="Dimension"><b>Articulation:</b> how clearly the intended question comes across, and whether it can be understood without asking for clarification. This is not about grammar, style or length.</td><td data-l="L3 – High">The meaning is clear right away and needs no clarification.</td><td data-l="L2 – Medium">The meaning can be inferred, but unclear references or specialised wording leave several plausible interpretations.</td><td data-l="L1 – Low">The core intent is ambiguous or incomplete, so clarification is needed before any meaningful discussion.</td></tr>
+<tr><td data-l="Dimension"><b>Openness:</b> how far the question invites several defensible interpretations or perspectives, on a scale from &ldquo;closed textbook&rdquo; to &ldquo;open intellectual.&rdquo;</td><td data-l="L3 – High">Explores questions that stay open and contested, where several well-reasoned positions remain possible even after substantial discussion.</td><td data-l="L2 – Medium">Answers exist in research within certain fields, and only a few well-reasoned positions are possible.</td><td data-l="L1 – Low">Mainly seeks a known fact, a verification or a choice among fixed options.</td></tr>
+</tbody></table></div>
+</details>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+<h2>Research</h2>
+<p class="lead">Research comes after question posing, as students' way of answering the questions they chose. What we varied most was how much structure students got.</p>
+<div class="grid g3" id="rsch" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band alt" id="discussion"><div class="wrap">
+<h2>Discussion and Synthesis</h2>
+<p class="lead">Move through each column to pair a discussion mode with a synthesis mode. Choose the discussion by the kind of question and the outcome you want; choose the synthesis by what students should leave with.</p>
+<div class="car">
+<div class="col"><div class="colh"><h3>Discussion modes</h3><div class="ctl"><button id="dUp" aria-label="Previous discussion mode">↑</button><button id="dDn" aria-label="Next discussion mode">↓</button></div></div><div class="slot" id="dSlot"></div><div class="dots" id="dDots"></div></div>
+<div class="col"><div class="colh"><h3>Synthesis modes</h3><div class="ctl"><button id="sUp" aria-label="Previous synthesis mode">↑</button><button id="sDn" aria-label="Next synthesis mode">↓</button></div></div><div class="slot" id="sSlot"></div><div class="dots" id="sDots"></div></div>
+</div>
+<div class="arc" id="arcout" aria-live="polite"></div>
+<div class="legend"><span><span class="tag tP">Perspectives</span> see the question differently</span><span><span class="tag tA">Argumentation</span> reason towards an answer</span><span><span class="tag tX">Action</span> build or decide together</span></div>
+</div></section>
+
+<section class="band" id="example-arcs"><div class="wrap">
+<h2>Example arcs</h2>
+<div class="scroll"><table class="stack"><thead><tr><th style="width:30%">Provocation</th><th style="width:30%">Question posed by students</th><th>Discussion mode</th><th>Synthesis mode</th></tr></thead><tbody id="arcs"></tbody></table></div>
+</div></section>
+
+<section class="band alt" id="materials"><div class="wrap">
+<h2>Additional materials</h2>
+<div class="card" style="max-width:560px">
+<h4>Going Deep: A Field Guide for Researching a Question</h4>
+<p>A three-page guide for students: question the question, the answer and the evidence, then take a stand. Includes example AI prompts and four guardrails for using AI.</p>
+<a class="dl" href="https://drive.google.com/file/d/1VcQgfpt51La6ScEqwOx2OvAo_U1wS1ny/view?usp=drive_link">Download the field guide (PDF)</a>
+</div>
+</div></section>
+
+
+<script>
+{
+const MODES=[
+{n:"TED talk",i:"T",u:"Short video lectures in which experts present their research or work in a snappy, understandable form.",p:"Talks can work well as replacements for longer reading and they can be watched in class. Please note: The TED talk should be chosen for its ability to spark questions, rather than to teach a view. Students should be encouraged to critique the content of the talk rather than simply accept it."},
+{n:"Game",i:"G",u:"Interactive simulations in which students make choices and see the outcomes, so an abstract idea becomes a concrete experience.",p:"Games produce deeper engagement: by making choices and observing outcomes, students see the big picture and the trade-offs. They are immersive and encourage active participation, but take time and resources to set up. They pair well with briefs, if needed."},
+{n:"Brief",i:"B",u:"One- or two-page readings that explain an idea simply, or set out two sides of a story.",p:"Briefs support a talk or a game, or stand in for longer reading material. A pair of briefs arguing opposite sides, such as for and against building new roads to fix Bengaluru's traffic, broadens students' understanding and shows them existing arguments that have some evidence behind them. Students may find reading less engaging than games and videos."}
+];
+const LIB=[
+{c:"AI ethics",m:"TED talk",t:"Will AI make humans useless?",s:"Akram Awad",d:"AI, the future of work and what remains distinctly human.",h:"https://www.ted.com/talks/akram_awad_will_ai_make_humans_useless"},
+{c:"Game theory and economics",id:"commons",pair:[{m:"Game",t:"Tragedy of the Commons fishing game",s:"MIT PSims",d:"Students share a fishery and watch individual choices deplete it.",h:"https://psims.games/"},{m:"TED-Ed video",t:"What is the tragedy of the commons?",s:"TED-Ed",d:"Names and explains the pattern students just played through.",h:"https://www.youtube.com/watch?v=CxC161GvMPc"}]},
+{c:"AI ethics",m:"TED talk",t:"We're building a dystopia just to make people click on ads",s:"Zeynep Tufekci",d:"How ad-driven persuasion and surveillance shape what we see.",h:"https://www.ted.com/talks/zeynep_tufekci_we_re_building_a_dystopia_just_to_make_people_click_on_ads"},
+{c:"Cities",pair:[{m:"Brief",t:"Bengaluru needs better infrastructure: why building more roads will ease traffic",s:"Written by the course team"},{m:"Brief",t:"You cannot build your way out: why more roads will not save Bengaluru",s:"Written by the course team"}]},
+{c:"Game theory and economics",m:"Game",t:"The Evolution of Trust",s:"Nicky Case",d:"How trust and cooperation evolve, through repeated rounds of a simple game.",h:"https://ncase.me/trust/"},
+{c:"AI ethics",m:"TED-Ed video",t:"The ethical dilemma of self-driving cars",s:"Patrick Lin",d:"Who should the machine save?",h:"https://www.youtube.com/watch?v=ixIoDYVfKA0"},
+{c:"Media literacy",m:"TED-Ed video",t:"How to choose your news",s:"Damon Brown",d:"Evaluating news sources.",h:"https://www.youtube.com/watch?v=q-Y-z6HmRgI"},
+{c:"Society and politics",pair:[{m:"Brief",t:"A win for the people: why the CJP protests were good for India",s:"Written by the course team"},{m:"Brief",t:"A risky way to win: why the CJP protests should make us careful",s:"Written by the course team"}]},
+{c:"AI ethics",m:"TED talk",t:"The era of blind faith in big data must end",s:"Cathy O'Neil",d:"Algorithms as opinions embedded in code, and how they can encode bias.",h:"https://www.ted.com/talks/cathy_o_neil_the_era_of_blind_faith_in_big_data_must_end"},
+{c:"AI ethics",m:"TED talk",t:"How I'm fighting bias in algorithms",s:"Joy Buolamwini",d:"Facial recognition that fails on darker faces.",h:"https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms"},
+{c:"AI ethics",m:"TED talk",t:"How we can build AI to help humans, not hurt us",s:"Margaret Mitchell",d:"Bias in what AI “sees” and describes.",h:"https://www.ted.com/talks/margaret_mitchell_how_we_can_build_ai_to_help_humans_not_hurt_us"},
+{c:"AI ethics",m:"TED talk",t:"Why we have an emotional connection to robots",s:"Kate Darling",d:"Empathy for machines.",h:"https://www.ted.com/talks/kate_darling_why_we_have_an_emotional_connection_to_robots"},
+{c:"AI literacy",m:"TED talk",t:"The danger of AI is weirder than you think",s:"Janelle Shane",d:"Funny examples of AI misunderstanding tasks.",h:"https://www.ted.com/talks/janelle_shane_the_danger_of_ai_is_weirder_than_you_think"},
+{c:"AI literacy",m:"TED talk",t:"Fake videos of real people, and how to spot them",s:"Supasorn Suwajanakorn",d:"Deepfakes.",h:"https://www.ted.com/talks/supasorn_suwajanakorn_fake_videos_of_real_people_and_how_to_spot_them"},
+{c:"AI literacy",m:"TED-Ed video",t:"The Turing test: Can a computer pass for a human?",s:"Alex Gendler",d:"What “intelligence” means.",h:"https://www.youtube.com/watch?v=3wLqsRLvV-c"},
+{c:"AI literacy",m:"TED-Ed video",t:"Can machines read your emotions?",s:"Kostas Karpouzis",d:"Emotion-detecting AI.",h:"https://www.youtube.com/watch?v=YtMmd6_dSKk"},
+{c:"Media literacy",m:"TED talk",t:"Beware online “filter bubbles”",s:"Eli Pariser",d:"Algorithms deciding what you see.",h:"https://www.ted.com/talks/eli_pariser_beware_online_filter_bubbles"},
+{c:"Media literacy",m:"TED-Ed video",t:"How false news can spread",s:"Noah Tavlin",d:"Circular reporting and misinformation.",h:"https://www.youtube.com/watch?v=cSKGa_7XJkg"},
+{c:"Media literacy",m:"TED talk",t:"Dangerous memes",s:"Dan Dennett",d:"How ideas spread and take hold, like living things.",h:"https://www.ted.com/talks/dan_dennett_dangerous_memes"},
+{c:"Psychology",m:"TED talk",t:"The surprising science of happiness",s:"Dan Gilbert",d:"How we can feel happy even when things don't go to plan.",h:"https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness"},
+{c:"Game theory and economics",m:"TED talk",t:"When ideas have sex",s:"Matt Ridley",d:"Prosperity grows from the exchange and recombination of ideas.",h:"https://www.ted.com/talks/matt_ridley_when_ideas_have_sex"},
+{c:"Game theory and economics",m:"TED talk",t:"A monkey economy as irrational as ours",s:"Laurie Santos",d:"Monkeys trained to use money make some of the same irrational choices we do.",h:"https://www.ted.com/talks/laurie_santos_a_monkey_economy_as_irrational_as_ours"},
+{c:"Psychology",m:"TED talk",t:"Moral behavior in animals",s:"Frans de Waal",d:"Empathy, fairness and cooperation in primates and other mammals.",h:"https://www.ted.com/talks/frans_de_waal_moral_behavior_in_animals"},
+{c:"Psychology",m:"TED talk",t:"Why we make bad decisions",s:"Dan Gilbert",d:"How we misjudge odds and value when making everyday decisions.",h:"https://www.ted.com/talks/dan_gilbert_why_we_make_bad_decisions"},
+{c:"Psychology",m:"TED talk",t:"The evolution of compassion",s:"Robert Wright",d:"Where compassion comes from, and how it has grown over human history.",h:"https://www.ted.com/talks/robert_wright_the_evolution_of_compassion"}
+];
+const STEPS=[
+{t:"Individual writing",m:"10 min",p:"Each student writes their own questions, with no devices.",o:["Ask students to put away all devices, including phones.","Let them start writing on paper or in notebooks when ready. Ask them to write clearly, because others will read it.","Some students won't know what to write. That's normal. Give them a few minutes.","Once most students have written something, introduce the day's framework briefly.","Share 1–2 examples on a different topic from the talk."]},
+{t:"Silent reading",m:"5 min",p:"Students read each other's questions without talking.",o:["Students pass their notebooks around the group.","They read each other's questions in silence.","They can mark favourites or suggest small wording changes.","This step ends when everyone has read everyone else's questions."]},
+{t:"Group selection",m:"10 min",p:"Each group picks its 4 most interesting questions.",o:["Groups pick their 4 most interesting questions.","They can reword questions, combine similar ones or write new ones.","Don't let them answer the questions. Their only task is choosing questions. Redirect them as often as needed."]},
+{t:"Submission",m:"5 min",p:"One student per group submits the group's questions.",o:["One student per group uses a device.","They submit the group's 4 questions, for example through a shared form."]}
+];
+const FR=[
+{n:"5W1H",u:"Question starters (who, what, when, where, why, how) that help with blank-canvas syndrome. Try writing one question with each.",e:"Who decides which jobs AI should take over, and on what basis?"},
+{n:"Assumptions and consequences",u:"What does the speaker assume? If they're right, what happens in the real world, and who or what does it influence?",e:"If AI takes over routine work, what happens to people whose livelihoods depend on it?"},
+{n:"So what?",u:"Assume the speaker is right. So what: why should you or I care? If not us, who would? Keep asking until the question feels important.",e:"AI can write, draw and diagnose, so what? Skills people spent years learning may lose their value, so what? Why should anyone spend years mastering a skill that AI can already do?"},
+{n:"Perspective taking",u:"What would a friend, a family member, a doctor, a migrant labourer, a lawyer or a business owner say about this talk? Or people in other places and communities?",e:"How would a migrant labourer see this talk? A business owner? A doctor?"},
+{n:"Questioning circles",u:"Draw on you (personal experience), the talk (what the speaker says) and the world (the real world, or another talk). Combine at least two, or all three.",e:"You + the world: Will the career I'm studying for still exist in ten years?"},
+{n:"Question quadrant",u:"Sort questions as closed or open, textual or intellectual, and write one in each quadrant.",e:"See the quadrant below."}
+];
+const RS=[
+{n:"Facilitated sprint",u:"Ten minutes to find everything they can on a question, key points written on paper.",p:"Quick and focused. Students bring their paper notes straight into the group discussion, so research and discussion stay tightly linked."},
+{n:"Research field guide",u:"A field guide that walks students through questioning the question, the answer and the evidence, before taking a stand.",p:"Includes example AI prompts for each step, and guardrails for using AI to widen and pressure-test thinking rather than to fetch answers.",l:"https://drive.google.com/file/d/1VcQgfpt51La6ScEqwOx2OvAo_U1wS1ny/view?usp=drive_link"},
+{n:"Unstructured or take-home",u:"Open time; the only ask is to come prepared to debate the questions.",p:"Suits more mature groups, or later in a course. Gives motivated students room to go deep, though preparation varies widely across the class."}
+];
+const D=[
+{n:"Open discussion in small groups",g:["P"],u:"Bring out personal perspectives on a question with no single right answer.",parts:[{t:"Groups discuss the question without any assigned roles. This works best when the aim is to surface how differently people see the same thing, and to recognise that each perspective is valid. It suits philosophical or personal questions. Set expectations at the start with discussion norms: no interruptions, include everyone, and disagree respectfully."}],o:["ensure every voice is heard","listen deeply and engage respectfully with views they don't share","surface assumptions, reframe the question and build a shared understanding","navigate conflict and notice how biases shape the positions people take"]},
+{n:"Small groups with roles",g:["P","A"],u:"Give each student a role, either to steer the discussion or to speak for a stakeholder.",parts:[{h:"Roles for managing the discussion",k:"A",t:"Students take on roles that manage the discussion itself: a time-keeper keeps the group moving, a devil's advocate argues against whatever view the group is settling on so that its arguments are pressure-tested, and a synthesiser draws the threads together and helps the group move towards consensus."},{h:"Roles for stakeholder perspectives",k:"P",t:"Each student in a group argues from the viewpoint of a different stakeholder. The goal is for students to see that questions involving several stakeholders rarely have black-and-white answers."}],o:["ask for the evidence behind claims, and judge whether it supports them","test claims by providing counter-examples and playing devil's advocate","approach the question through several lenses, including the positions different stakeholders would take","bring the group's perspectives together and work towards a shared conclusion"]},
+{n:"Full-class debate",g:["A"],u:"Argue one side of a motion, and switch sides if convinced.",parts:[{t:"Choose one question deliberately and turn it into a motion. Randomly split the class into two sides, one to support it and one to oppose it. If someone is convinced by the other side, they can get up and join it, which makes changes of mind visible and invites the question of what changed it."}],o:["build a case for an assigned position, with reasoning and evidence","respond to the other side by challenging the idea, not the person","change sides openly when the other side's argument proves stronger"]}
+];
+const S=[
+{n:"Written reflection in class",g:["P"],u:"Capture immediate thoughts straight after the discussion.",parts:[{t:"Students write a short reflection on paper at the end of the session and hand it in, capturing their thoughts while the discussion is fresh. In our experience, students wrote as often about how they engaged with their peers, and what they learned about each other and themselves, as about the topic."}]},
+{n:"Take-home digital reflection",g:["P"],u:"Expand the written reflection with further reading and research.",parts:[{t:"Usually assigned as take-home work to expand the written reflection. Many students explored questions still on their mind, did extra reading or research, or drew together what they had learned across the course. Some, however, turned in entirely AI-generated work, so it helps to decide how you will frame and assess it."}]},
+{n:"Write an argument",g:["A"],u:"Commit to the best answer, backed by evidence.",parts:[{t:"After the research and discussions, students answer the question: what is the best answer? They write their concluding thoughts, address counter-arguments and provide supporting evidence. This moves students from exploring a question to taking and defending a position."}]},
+{n:"Design and present",g:["X"],u:"Brainstorm as a group and pitch a solution to the class.",parts:[{t:"Groups brainstorm and settle on a favoured solution to a problem, then present it to the class."}]},
+{n:"Full-class discussion",g:[],u:"Put the small groups in conversation with each other.",parts:[{t:"Brings the small groups into conversation with each other. Use it to show examples of good conclusions, or interesting tangents that groups took, or to arrive at some important conclusions together as a class."}]}
+];
+const ARCS=[
+{m:"TED talk",t:"The surprising science of happiness",s:"Dan Gilbert",d:"How we can feel happy even when things don't go to plan.",h:"https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness",q:"Is there any change in happiness levels from generation to generation, like when we compare ourselves with our parents?",dm:"Open discussion in small groups",sm:"Written reflection in class"},
+{m:"TED talk",t:"When ideas have sex",s:"Matt Ridley",d:"Prosperity grows from the exchange and recombination of ideas.",h:"https://www.ted.com/talks/matt_ridley_when_ideas_have_sex",q:"Should ideas be shared freely? Or should some ideas be protected, or censored?",dm:"Small groups with roles (stakeholder perspectives)",sm:"Written reflection in class"},
+{m:"Briefs",t:"Two briefs on traffic in Bengaluru",s:"Written by the course team",d:"One argues for building more roads; the other argues roads alone won't fix it.",q:"What is the best way to solve Bengaluru's traffic problems?",dm:"Open discussion in small groups",sm:"Design and present"},
+{m:"TED talk",t:"A monkey economy as irrational as ours",s:"Laurie Santos",d:"Monkeys trained to use money make some of the same irrational choices we do.",h:"https://www.ted.com/talks/laurie_santos_a_monkey_economy_as_irrational_as_ours",q:"“From the stock market to Amazon, human economy is fundamentally irrational.” Do you agree or disagree?",dm:"Full-class debate",sm:"Write an argument"}
+];
+const TG={P:["Perspectives","tP"],A:["Argumentation","tA"],X:["Action","tX"]};
+const tag=k=>`<span class="tag ${TG[k][1]}">${TG[k][0]}</span>`;
+const $=id=>document.getElementById(id);
+
+$("modes").innerHTML=MODES.map(x=>`<div class="card"><div class="ico" aria-hidden="true">${x.i}</div><h4>${x.n}</h4><p>${x.u}</p><details><summary>Read more</summary><div class="more"><p>${x.p}</p></div></details></div>`).join("");
+
+const one=x=>`<div class="item"><div class="m"><span class="mode">${x.m}</span>${x.s?`<span>${x.s}</span>`:""}</div><div class="t">${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</div>${x.d?`<div class="d">${x.d}</div>`:""}</div>`;
+const cnt={};LIB.forEach(x=>cnt[x.c]=(cnt[x.c]||0)+1);
+LIB.forEach(x=>{if(cnt[x.c]<2)x.c="Other"});
+const cats=[...new Set(LIB.map(x=>x.c))].filter(c=>c!=="Other"&&LIB.filter(x=>x.c===c).length>=2);
+if(LIB.filter(x=>x.c==="Other").length>=2)cats.push("Other");
+$("chips").innerHTML=["all",...cats].map(c=>`<button aria-pressed="${c==="all"}" data-f="${c}">${c==="all"?"All":c==="Other"?"Other topics":c}</button>`).join("");
+const modesOf=x=>x.pair?x.pair.map(y=>y.m):[x.m];
+const fmts=["TED talk","TED-Ed video","Game","Brief"].filter(m=>LIB.some(x=>modesOf(x).includes(m)));
+$("fchips").innerHTML=["all",...fmts].map(c=>`<button aria-pressed="${c==="all"}" data-f="${c}">${c==="all"?"All":c+"s"}</button>`).join("");
+let lm="all";
+let lf="all",lp=0;
+const size=x=>x.pair?x.pair.length:1;
+function sets(L,nc,rows){const out=[];let cur=null;
+L.forEach(x=>{const z=size(x);
+if(cur){const k=cur.used.map((u,i)=>[u,i]).filter(([u])=>u+z<=rows).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0];if(k){cur.cols[k[1]].push(x);cur.used[k[1]]+=z;return}}
+cur={cols:Array.from({length:nc},()=>[]),used:Array(nc).fill(0)};out.push(cur);cur.cols[0].push(x);cur.used[0]+=z});
+return out.length?out:[{cols:Array.from({length:nc},()=>[]),used:[]}]}
+function lib(f,pg){if(f!==undefined){lf=f;lp=0}if(pg!==undefined)lp=pg;
+const L=LIB.filter(x=>(lf==="all"||x.c===lf)&&(lm==="all"||modesOf(x).includes(lm)));
+const box=$("lib"),W=box.clientWidth||1000,nc=W>=860?3:W>=540?2:1,rows=nc===1?6:3;
+const S=sets(L,nc,rows),n=S.length;lp=Math.min(Math.max(lp,0),n-1);
+const card=x=>x.pair?`<div class="pair"${x.id?` id="${x.id}"`:""} aria-label="Used together">${x.pair.map(one).join('<div class="link" aria-hidden="true">+</div>')}</div>`:one(x);
+box.innerHTML=S[lp].cols.map(c=>`<div class="lcol">${c.map(card).join("")}</div>`).join("");if(!L.length)box.innerHTML='<p class="empty">Nothing matches both filters. Try another combination.</p>';
+$("lPg").innerHTML=`<span>Set ${lp+1} of ${n}</span><span class="dots">${Array.from({length:n},(_,k)=>`<span class="dot${k===lp?" on":""}"></span>`).join("")}</span>`;
+$("lPrev").disabled=lp===0;$("lNext").disabled=lp===n-1;}
+lib("all");
+let lw=0;const lro=new ResizeObserver(()=>{const w=$("lib").clientWidth;const k=w>=860?3:w>=540?2:1,o=lw>=860?3:lw>=540?2:1;if(k!==o)lib(undefined,lp);lw=w});lro.observe($("lib"));
+$("lPrev").addEventListener("click",()=>lib(undefined,lp-1));$("lNext").addEventListener("click",()=>lib(undefined,lp+1));
+$("lib").parentElement.addEventListener("keydown",e=>{if(e.target.closest("#lib,.libnav")){if(e.key==="ArrowRight")lib(undefined,lp+1);if(e.key==="ArrowLeft")lib(undefined,lp-1)}});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#chips button").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));lib(b.dataset.f)});
+$("fchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#fchips button").forEach(o=>o.setAttribute("aria-pressed",o===b?"true":"false"));lm=b.dataset.f;lib(lf)});
+
+document.addEventListener("click",e=>{const a=e.target.closest("a.jump");if(!a)return;e.preventDefault();document.querySelectorAll("#chips button").forEach(o=>o.setAttribute("aria-pressed",o.dataset.f==="all"?"true":"false"));lib("all",0);const t=$("commons");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.classList.add("flash");setTimeout(()=>t.classList.remove("flash"),1800)}});
+$("steps").innerHTML=STEPS.map((x,i)=>`<div class="step"><div class="n">${i+1}</div><h4>${x.t}</h4><div class="tm">${x.m}</div><p style="margin-top:6px">${x.p}</p><details><summary>Read more</summary><ol class="sub">${x.o.map(y=>`<li>${y}</li>`).join("")}</ol></details></div>`).join("");
+$("frames").innerHTML=FR.map(x=>`<div class="card"><h4>${x.n}</h4><p>${x.u}</p><p style="color:var(--mute);font-style:italic">${x.e}</p></div>`).join("");
+$("rsch").innerHTML=RS.map(x=>`<div class="card"><h4>${x.n}</h4><p>${x.u}</p>${x.l?`<a class="dl" href="${x.l}">Download the field guide (PDF)</a>`:""}<details><summary>Read more</summary><div class="more"><p>${x.p}</p></div></details></div>`).join("");
+
+function mcard(x,open,id){return `<div class="card"><h4>${x.n}</h4>${x.g.length?`<div class="tags">${x.g.map(tag).join("")}</div>`:""}<p>${x.u}</p><details ${open?"open":""} data-k="${id}"><summary>Read more</summary><div class="more">${x.parts.map(p=>`${p.h?`<h5>${p.h} ${tag(p.k)}</h5>`:""}<p>${p.t}</p>`).join("")}${x.o?`<div class="lo">Students learn to…</div><ul>${x.o.map(i=>`<li>${i}</li>`).join("")}</ul>`:""}</div></details></div>`}
+let d=0,s=0;
+const dots=(n,k)=>Array.from({length:n},(_,j)=>`<span class="dot${j===k?" on":""}"></span>`).join("");
+function draw(w){
+if(w!=="s"){$("dSlot").innerHTML=mcard(D[d],false,"d");$("dDots").innerHTML=dots(D.length,d)}
+if(w!=="d"){$("sSlot").innerHTML=mcard(S[s],false,"s");$("sDots").innerHTML=dots(S.length,s)}
+$("arcout").innerHTML=`<span class="s">Question posing</span><span aria-hidden="true">→</span><b>${D[d].n}</b><span aria-hidden="true">→</span><b>${S[s].n}</b>`;
+}
+const mv=(w,k)=>{if(w==="d")d=(d+k+D.length)%D.length;else s=(s+k+S.length)%S.length;draw(w)};
+$("dUp").onclick=()=>mv("d",-1);$("dDn").onclick=()=>mv("d",1);$("sUp").onclick=()=>mv("s",-1);$("sDn").onclick=()=>mv("s",1);
+[["dSlot","d"],["sSlot","s"]].forEach(([id,w])=>$(id).parentElement.addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();mv(w,1)}if(e.key==="ArrowUp"){e.preventDefault();mv(w,-1)}}));
+draw();
+
+$("arcs").innerHTML=ARCS.map(x=>`<tr><td data-l="Provocation"><span class="mode">${x.m}</span><div class="t" style="margin-top:6px">${x.h?`<a href="${x.h}">${x.t}</a>`:x.t}</div><div class="d">${x.s}</div></td><td data-l="Question posed by students">${x.q}</td><td data-l="Discussion mode">${x.dm}</td><td data-l="Synthesis mode">${x.sm}</td></tr>`).join("");
+
+const st=[["provocation",["Provocation"],"Provocation"],["question-posing",["Question","Posing"],"Question Posing"],["research",["Research"],"Research"],["discussion",["Discussion"],"Discussion"],["discussion",["Synthesis"],"Synthesis"]];
+const sv=$("arcsvg");let active=null;
+function arc(){
+const W=sv.clientWidth,H=sv.clientHeight;if(!W)return;
+const narrow=W<860;
+let out=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>`;
+const fill=i=>active===st[i][0]?"var(--acc)":"var(--bg)",ink=i=>active===st[i][0]?"var(--bg)":"var(--ink)",edge=i=>active===st[i][0]?"var(--acc)":"var(--ink)";
+if(!narrow){
+const pad=8,cy=H*0.44,n=st.length;
+const r=i=>i===1?Math.min(74,H*0.34):Math.min(60,H*0.27);
+const tot=st.reduce((a,_,i)=>a+2*r(i),0),gap=(W-2*pad-tot)/(n-1);
+let cx=pad;const pts=st.map((_,i)=>{const x=cx+r(i);cx+=2*r(i)+gap;return [x,cy]});
+for(let i=0;i<n-1;i++){const a=pts[i][0]+r(i)+6,b=pts[i+1][0]-r(i+1)-8;out+=`<line x1="${a}" y1="${cy}" x2="${b}" y2="${cy}" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ah)"/>`}
+pts.forEach(([x,y],i)=>{const R=r(i),L=st[i][1],fs=i===1?19:16,y0=y-(L.length-1)*fs*0.55+fs*0.35;out+=`<a href="#${st[i][0]}" class="node" aria-label="${st[i][2]}"><circle cx="${x}" cy="${y}" r="${R}" fill="${fill(i)}" stroke="${edge(i)}" stroke-width="${i===1?2.5:1.5}"/>${L.map((t,j)=>`<text x="${x}" y="${y0+j*fs*1.1}" text-anchor="middle" font-family="Spectral,serif" font-weight="600" font-size="${fs}" fill="${ink(i)}">${t}</text>`).join("")}</a>`});
+out+=`<text x="${pts[1][0]}" y="${cy+r(1)+24}" text-anchor="middle" font-size="13" fill="var(--mute)">the heart of the inquiry arc</text>`;
+}else{
+const x=W/2,top=24,gap=(H-48)/(st.length-1);
+for(let i=0;i<st.length-1;i++)out+=`<line x1="${x}" y1="${top+gap*i+18}" x2="${x}" y2="${top+gap*(i+1)-22}" stroke="var(--mute)" stroke-width="1.5" marker-end="url(#ah)"/>`;
+st.forEach((t,i)=>{const y=top+gap*i,w=Math.min(W-8,230);out+=`<a href="#${t[0]}" class="node" aria-label="${t[2]}"><rect x="${x-w/2}" y="${y-18}" width="${w}" height="36" rx="18" fill="${fill(i)}" stroke="${edge(i)}" stroke-width="${i===1?2.5:1.2}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Spectral,serif" font-weight="600" font-size="15" fill="${ink(i)}">${t[2]}</text></a>`});
+}
+sv.innerHTML=out;
+}
+const ro=new ResizeObserver(arc);ro.observe(sv);arc();
+const secs=["provocation","question-posing","research","discussion","example-arcs"];
+function spy(){let cur=null;for(const id of secs){const el=$(id);if(el&&el.getBoundingClientRect().top<=140)cur=id}
+document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur));
+const a2=st.some(x=>x[0]===cur)?cur:null;if(a2!==active){active=a2;arc()}}
+window.addEventListener("scroll",spy,{passive:true});spy();
+document.addEventListener("click",e=>{const a=e.target.closest("a[href^='#']");if(!a)return;const id=a.getAttribute("href").slice(1);if(st.some(x=>x[0]===id)){active=id;arc()}});
+}
+</script>
+</body>
+</html>
